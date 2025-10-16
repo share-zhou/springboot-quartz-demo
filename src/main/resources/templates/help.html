@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>帮助 - Help</title>
+    <!-- jquery -->
+    <script type="text/javascript" th:src="@{/js/jquery.min.js}"></script>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/animate.min.css}"/>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/bootstrap.min.css}"/>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/font-awesome.min.css}"/>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div class="col-md-12 top-20 padding-0">
+    <div class="col-md-12">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="col-md-12 padding-0" style="padding-bottom:20px;">
+                    <h2>帮助中心 - Help Center</h2>
+                    <div th:if="${message != null and message != ''}" class="alert alert-warning" role="alert">
+                        <strong th:text="${message}"></strong>
+                    </div>
+                    <hr/>
+                    
+                    <div class="col-md-12" style="padding: 20px;">
+                        <h3>API 端点 - API Endpoints</h3>
+                        
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4>主页 - Home</h4>
+                            </div>
+                            <div class="panel-body">
+                                <p><strong>URL:</strong> <code>/</code></p>
+                                <p><strong>方法 - Method:</strong> GET</p>
+                                <p><strong>描述 - Description:</strong> 显示定时任务列表 - Display list of scheduled tasks</p>
+                                <p><strong>参数 - Parameters:</strong></p>
+                                <ul>
+                                    <li><code>currentPage</code> (可选 - optional): 当前页码 - Current page number (默认 - default: 1)</li>
+                                    <li><code>taskNo</code> (可选 - optional): 任务编号 - Task number</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4>新增任务 - Add Task</h4>
+                            </div>
+                            <div class="panel-body">
+                                <p><strong>URL:</strong> <code>/quartz/add/taskpage</code></p>
+                                <p><strong>方法 - Method:</strong> GET</p>
+                                <p><strong>描述 - Description:</strong> 显示新增任务页面 - Display add task page</p>
+                                <hr/>
+                                <p><strong>URL:</strong> <code>/quartz/add/task</code></p>
+                                <p><strong>方法 - Method:</strong> POST</p>
+                                <p><strong>描述 - Description:</strong> 提交新增任务 - Submit new task</p>
+                            </div>
+                        </div>
+
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4>编辑任务 - Edit Task</h4>
+                            </div>
+                            <div class="panel-body">
+                                <p><strong>URL:</strong> <code>/quartz/edit/taskpage</code></p>
+                                <p><strong>方法 - Method:</strong> GET</p>
+                                <p><strong>描述 - Description:</strong> 显示编辑任务页面 - Display edit task page</p>
+                                <p><strong>参数 - Parameters:</strong> <code>id</code> - 任务ID - Task ID</p>
+                                <hr/>
+                                <p><strong>URL:</strong> <code>/quartz/edit/task</code></p>
+                                <p><strong>方法 - Method:</strong> POST</p>
+                                <p><strong>描述 - Description:</strong> 提交编辑任务 - Submit task edit</p>
+                            </div>
+                        </div>
+
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4>启动/暂停任务 - Start/Pause Task</h4>
+                            </div>
+                            <div class="panel-body">
+                                <p><strong>URL:</strong> <code>/quartz/list/optionjob</code></p>
+                                <p><strong>方法 - Method:</strong> GET</p>
+                                <p><strong>描述 - Description:</strong> 启动或暂停定时任务 - Start or pause scheduled task</p>
+                                <p><strong>参数 - Parameters:</strong> <code>taskNo</code> - 任务编号 - Task number</p>
+                            </div>
+                        </div>
+
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4>立即运行任务 - Run Task Immediately</h4>
+                            </div>
+                            <div class="panel-body">
+                                <p><strong>URL:</strong> <code>/quartz/runtask/rightnow</code></p>
+                                <p><strong>方法 - Method:</strong> GET</p>
+                                <p><strong>描述 - Description:</strong> 立即运行一次定时任务 - Run scheduled task immediately once</p>
+                                <p><strong>参数 - Parameters:</strong> <code>taskno</code> - 任务编号 - Task number</p>
+                            </div>
+                        </div>
+
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4>任务执行记录 - Task Execution Records</h4>
+                            </div>
+                            <div class="panel-body">
+                                <p><strong>URL:</strong> <code>/quartz/taskrecords</code></p>
+                                <p><strong>方法 - Method:</strong> GET</p>
+                                <p><strong>描述 - Description:</strong> 查看定时任务执行情况 - View task execution records</p>
+                                <p><strong>参数 - Parameters:</strong> <code>taskno</code> - 任务编号 - Task number</p>
+                            </div>
+                        </div>
+
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4>任务错误详情 - Task Error Details</h4>
+                            </div>
+                            <div class="panel-body">
+                                <p><strong>URL:</strong> <code>/quartz/task/errors</code></p>
+                                <p><strong>方法 - Method:</strong> GET</p>
+                                <p><strong>描述 - Description:</strong> 查看定时任务失败详情 - View task error details</p>
+                                <p><strong>参数 - Parameters:</strong> <code>recordid</code> - 记录ID - Record ID</p>
+                            </div>
+                        </div>
+
+                        <div class="panel panel-info">
+                            <div class="panel-heading">
+                                <h4>帮助页面 - Help Page</h4>
+                            </div>
+                            <div class="panel-body">
+                                <p><strong>URL:</strong> <code>/help</code></p>
+                                <p><strong>方法 - Method:</strong> GET</p>
+                                <p><strong>描述 - Description:</strong> 显示此帮助页面 - Display this help page</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12" style="padding-top: 20px;">
+                            <a href="/" class="btn btn-success btn-lg">返回主页 - Back to Home</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

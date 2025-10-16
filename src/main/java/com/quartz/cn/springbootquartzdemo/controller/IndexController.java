@@ -46,4 +46,18 @@ public class IndexController {
         return "/index";
     }
 
+    @RequestMapping(value = "/help", method = RequestMethod.GET)
+    public String help(Model model) {
+        logger.info("Help page requested");
+        model.addAttribute("message", "");
+        return "/help";
+    }
+
+    @RequestMapping(value = "/hellp", method = RequestMethod.GET)
+    public String hellp(Model model) {
+        logger.info("Detected typo: 'hellp' instead of 'help'");
+        model.addAttribute("message", "你是不是想输入 'help'? (Did you mean 'help'?)");
+        return "/help";
+    }
+
 }
